@@ -15,6 +15,7 @@ from django.contrib.auth.models import AbstractUser, User
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from django.core.validators import MinValueValidator
 
 from base.horilla_company_manager import HorillaCompanyManager
 from horilla import horilla_middlewares
@@ -379,7 +380,7 @@ class RotatingWorkTypeAssign(HorillaModel):
         verbose_name=_("Based On"),
     )
     rotate_after_day = models.IntegerField(
-        default=7, verbose_name=_("Rotate After Day")
+        default=7, verbose_name=_("Rotate After Day"), validators=[MinValueValidator(1)]
     )
     rotate_every_weekend = models.CharField(
         max_length=10,
@@ -773,7 +774,7 @@ class RotatingShiftAssign(HorillaModel):
         verbose_name=_("Based On"),
     )
     rotate_after_day = models.IntegerField(
-        null=True, blank=True, default=7, verbose_name=_("Rotate After Day")
+        null=True, blank=True, default=7, verbose_name=_("Rotate After Day"), validators=[MinValueValidator(1)]
     )
     rotate_every_weekend = models.CharField(
         max_length=10,
@@ -1497,7 +1498,7 @@ class AnnouncementExpire(models.Model):
     This model for setting a expire days for announcement if no expire date for announcement
     """
 
-    days = models.IntegerField(null=True, blank=True, default=30)
+    days = models.IntegerField(null=True, blank=True, default=30, validators=[MinValueValidator(1)])
     objects = models.Manager()
 
 
